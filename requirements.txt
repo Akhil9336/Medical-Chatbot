@@ -1,5 +1,5 @@
 
-# Python: 3.12
+# Python 3.12
 
 # Backend
 Flask==3.1.3
@@ -8,20 +8,14 @@ python-dotenv==1.2.4
 
 # LangChain
 langchain==1.5.2
-langchain-community
-langchain-openai==1.8.5
+langchain-community==1.5.2
+langchain-classic
 langchain-text-splitters==1.2.0
-langchain-pinecone
-langchain-ollama
+langchain-pinecone==0.1.0
+langchain-ollama==0.1.0
 
-# Pinecone Vector Databaseconda activar
+# Pinecone Vector Database
 pinecone
 
 # PDF Processing
 pypdf==7.2.0
-
-# Local Embeddings (Ollama BGE-M3)
-# Uses your existing Ollama model; no additional model download.
-
-# Project Installation
-
