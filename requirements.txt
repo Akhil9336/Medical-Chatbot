@@ -24,4 +24,4 @@ pypdf==7.2.0
 # Uses your existing Ollama model; no additional model download.
 
 # Project Installation
--e .
+
