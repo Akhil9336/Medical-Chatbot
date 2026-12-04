@@ -11,10 +11,10 @@ langchain==1.5.2
 langchain-community==1.5.2
 langchain-classic
 langchain-text-splitters==1.2.0
-langchain-pinecone==0.1.0
-langchain-ollama==0.1.0
+langchain-pinecone==0.2.13
+langchain-ollama
 
-# Pinecone Vector Database
+# Pinecone
 pinecone
 
 # PDF Processing
