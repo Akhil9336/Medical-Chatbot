@@ -13,6 +13,8 @@ langchain-classic
 langchain-text-splitters==1.2.0
 langchain-pinecone==0.2.13
 langchain-ollama
+langchain-huggingface
+sentence-transformers
 
 # Pinecone
 pinecone
