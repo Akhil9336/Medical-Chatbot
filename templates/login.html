@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>Sign In — MedAssist AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+    <main class="auth-page">
+        <div class="auth-shell">
+            <!-- Left Healthcare Brand Showcase -->
+            <section class="auth-showcase" aria-label="MedAssist AI overview">
+                <a href="/login" class="brand-logo">
+                    <div class="brand-mark">
+                        <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">MedAssist<span class="brand-accent">AI</span></span>
+                        <span class="brand-tag">Healthcare RAG Assistant</span>
+                    </div>
+                </a>
+
+                <div class="showcase-body">
+                    <span class="showcase-pill">
+                        <i class="fa-solid fa-shield-halved" aria-hidden="true"></i>
+                        Private &amp; Personalized Health Space
+                    </span>
+                    <h2>Your intelligent virtual doctor, ready to assist.</h2>
+                    <p>
+                        Sign in to continue your private medical consultations, revisit past health explanations, and ask new questions powered by clinical knowledge retrieval.
+                    </p>
+                    <ul class="showcase-features">
+                        <li>
+                            <i class="fa-solid fa-user-doctor" aria-hidden="true"></i>
+                            <span>Interactive animated virtual doctor companion</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-clock-rotate-left" aria-hidden="true"></i>
+                            <span>Persistent private conversation history</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                            <span>Encrypted authentication &amp; protected sessions</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="showcase-footer">
+                    AI-generated information is for educational purposes and is not a substitute for professional medical advice.
+                </div>
+            </section>
+
+            <!-- Right Login Form -->
+            <section class="auth-panel" aria-label="Sign in form">
+                <div class="auth-panel-top">
+                    <div>
+                        <h1 class="auth-title">Welcome back</h1>
+                        <p class="auth-subtitle">Sign in to access your medical chat dashboard.</p>
+                    </div>
+                    <button type="button" class="theme-btn" id="auth-theme-btn" aria-label="Toggle theme" title="Switch theme">
+                        <i class="fa-solid fa-moon" id="auth-theme-icon"></i>
+                    </button>
+                </div>
+
+                <div class="alert-banner is-hidden" id="auth-alert" role="alert" aria-live="polite">
+                    <i class="fa-solid fa-circle-exclamation" id="auth-alert-icon" aria-hidden="true"></i>
+                    <span id="auth-alert-text"></span>
+                </div>
+
+                <form class="auth-form" id="login-form" novalidate>
+                    <div class="form-field">
+                        <label for="login-email">Email Address</label>
+                        <div class="input-group">
+                            <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                        <span class="field-error" id="login-email-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="login-password">Password</label>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+                            <button type="button" class="toggle-pw-btn" data-target="login-password" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="login-password-error"></span>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="login-remember" name="remember">
+                            <span>Remember me for 7 days</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn" id="login-submit-btn">
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-text">Sign In</span>
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    New to MedAssist AI? <a href="/signup">Create an account</a>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='auth.js') }}"></script>
+</body>
+</html>

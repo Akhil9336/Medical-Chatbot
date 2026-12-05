@@ -1,0 +1,12 @@
+.git
+.github
+.vscode
+.env
+instance/
+*.db
+*.sqlite
+*.sqlite3
+__pycache__/
+*.pyc
+research/
+*.egg-info/

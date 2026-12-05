@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>Create Account — MedAssist AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}">
+</head>
+<body>
+    <main class="auth-page">
+        <div class="auth-shell">
+            <!-- Left Healthcare Brand Showcase -->
+            <section class="auth-showcase" aria-label="MedAssist AI overview">
+                <a href="/login" class="brand-logo">
+                    <div class="brand-mark">
+                        <i class="fa-solid fa-heart-pulse" aria-hidden="true"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">MedAssist<span class="brand-accent">AI</span></span>
+                        <span class="brand-tag">Healthcare RAG Assistant</span>
+                    </div>
+                </a>
+
+                <div class="showcase-body">
+                    <span class="showcase-pill">
+                        <i class="fa-solid fa-sparkles" aria-hidden="true"></i>
+                        Personal Health Account
+                    </span>
+                    <h2>Create your secure health assistant account.</h2>
+                    <p>
+                        Save your consultations privately across devices, organize medical topics, and interact with your AI virtual doctor anytime.
+                    </p>
+                    <ul class="showcase-features">
+                        <li>
+                            <i class="fa-solid fa-database" aria-hidden="true"></i>
+                            <span>Personal chat history stored securely per account</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-key" aria-hidden="true"></i>
+                            <span>Strong salted password hashing &amp; session security</span>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-notes-medical" aria-hidden="true"></i>
+                            <span>Instant clinical context retrieval via RAG</span>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="showcase-footer">
+                    AI-generated information is for educational purposes and is not a substitute for professional medical advice.
+                </div>
+            </section>
+
+            <!-- Right Signup Form -->
+            <section class="auth-panel" aria-label="Create account form">
+                <div class="auth-panel-top">
+                    <div>
+                        <h1 class="auth-title">Create account</h1>
+                        <p class="auth-subtitle">Start your private healthcare AI workspace.</p>
+                    </div>
+                    <button type="button" class="theme-btn" id="auth-theme-btn" aria-label="Toggle theme" title="Switch theme">
+                        <i class="fa-solid fa-moon" id="auth-theme-icon"></i>
+                    </button>
+                </div>
+
+                <div class="alert-banner is-hidden" id="auth-alert" role="alert" aria-live="polite">
+                    <i class="fa-solid fa-circle-exclamation" id="auth-alert-icon" aria-hidden="true"></i>
+                    <span id="auth-alert-text"></span>
+                </div>
+
+                <form class="auth-form" id="signup-form" novalidate>
+                    <div class="form-field">
+                        <label for="signup-name">Full Name</label>
+                        <div class="input-group">
+                            <i class="fa-regular fa-user input-icon" aria-hidden="true"></i>
+                            <input
+                                type="text"
+                                id="signup-name"
+                                name="name"
+                                placeholder="Dr. Alex Morgan"
+                                autocomplete="name"
+                                required
+                            >
+                        </div>
+                        <span class="field-error" id="signup-name-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signup-email">Email Address</label>
+                        <div class="input-group">
+                            <i class="fa-regular fa-envelope input-icon" aria-hidden="true"></i>
+                            <input
+                                type="email"
+                                id="signup-email"
+                                name="email"
+                                placeholder="you@example.com"
+                                autocomplete="email"
+                                required
+                            >
+                        </div>
+                        <span class="field-error" id="signup-email-error"></span>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signup-password">Password</label>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                            <input
+                                type="password"
+                                id="signup-password"
+                                name="password"
+                                placeholder="Create a strong password"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button type="button" class="toggle-pw-btn" data-target="signup-password" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="signup-password-error"></span>
+
+                        <div class="strength-wrap" id="strength-wrap" data-level="0">
+                            <div class="strength-header">
+                                <span>Password strength</span>
+                                <span class="strength-label" id="strength-label">Not entered</span>
+                            </div>
+                            <div class="strength-bars" aria-hidden="true">
+                                <span class="strength-bar"></span>
+                                <span class="strength-bar"></span>
+                                <span class="strength-bar"></span>
+                                <span class="strength-bar"></span>
+                            </div>
+                            <ul class="pw-rules">
+                                <li id="rule-length"><i class="fa-regular fa-circle"></i> 8+ characters</li>
+                                <li id="rule-upper"><i class="fa-regular fa-circle"></i> Uppercase letter</li>
+                                <li id="rule-lower"><i class="fa-regular fa-circle"></i> Lowercase letter</li>
+                                <li id="rule-number"><i class="fa-regular fa-circle"></i> Number</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label for="signup-confirm">Confirm Password</label>
+                        <div class="input-group">
+                            <i class="fa-solid fa-lock input-icon" aria-hidden="true"></i>
+                            <input
+                                type="password"
+                                id="signup-confirm"
+                                name="confirm_password"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                required
+                            >
+                            <button type="button" class="toggle-pw-btn" data-target="signup-confirm" aria-label="Show password">
+                                <i class="fa-regular fa-eye"></i>
+                            </button>
+                        </div>
+                        <span class="field-error" id="signup-confirm-error"></span>
+                    </div>
+
+                    <button type="submit" class="auth-submit-btn" id="signup-submit-btn">
+                        <span class="btn-spinner" aria-hidden="true"></span>
+                        <span class="btn-text">Create Account</span>
+                    </button>
+                </form>
+
+                <p class="auth-switch">
+                    Already have an account? <a href="/login">Sign in</a>
+                </p>
+            </section>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='auth.js') }}"></script>
+</body>
+</html>

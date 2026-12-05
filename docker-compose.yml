@@ -1,0 +1,16 @@
+services:
+  medical-chatbot:
+    build: .
+    container_name: medical-chatbot
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - OLLAMA_BASE_URL=${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      - DATABASE_PATH=/app/instance/medical_chatbot.db
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./instance:/app/instance

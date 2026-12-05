@@ -1,81 +1,560 @@
-<link href="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
-<script src="//maxcdn.bootstrapcdn.com/bootstrap/4.1.1/js/bootstrap.min.js"></script>
-<script src="//cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-
 <!DOCTYPE html>
-<html>
-	<head>
-		<title>Chatbot</title>
-		<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-		<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.5.0/css/all.css" integrity="sha384-B4dIYHKNBt8Bc12p+WXckhzcICo0wtJAoU8YZTY5qE0Id1GSseTk6S+L3BlXeVIU" crossorigin="anonymous">
-		<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-		<link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='style.css')}}"/>
-	</head>
-	
-	
-	<body>
-		<div class="container-fluid h-100">
-			<div class="row justify-content-center h-100">		
-				<div class="col-md-8 col-xl-6 chat">
-					<div class="card">
-						<div class="card-header msg_head">
-							<div class="d-flex bd-highlight">
-								<div class="img_cont">
-									<img src="https://cdn-icons-png.flaticon.com/512/387/387569.png" class="rounded-circle user_img">
-									<!-- <img src="https://www.prdistribution.com/spirit/uploads/pressreleases/2019/newsreleases/d83341deb75c4c4f6b113f27b1e42cd8-chatbot-florence-already-helps-thousands-of-patients-to-remember-their-medication.png" class="rounded-circle user_img"> -->
-									<span class="online_icon"></span>
-								</div>
-								<div class="user_info">
-									<span>Medical Chatbot</span>
-									<p>Ask me anything!</p>
-								</div>
-							</div>
-						</div>
-						<div id="messageFormeight" class="card-body msg_card_body">
-							
-							
-						</div>
-						<div class="card-footer">
-							<form id="messageArea" class="input-group">
-                                <input type="text" id="text" name="msg" placeholder="Type your message..." autocomplete="off" class="form-control type_msg" required/>
-								<div class="input-group-append">
-									<button type="submit" id="send" class="input-group-text send_btn"><i class="fas fa-location-arrow"></i></button>
-								</div>
-							</form>
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-		
-		<script>
-			$(document).ready(function() {
-				$("#messageArea").on("submit", function(event) {
-					const date = new Date();
-					const hour = date.getHours();
-					const minute = date.getMinutes();
-					const str_time = hour+":"+minute;
-					var rawText = $("#text").val();
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <title>MedAssist AI — Intelligent Healthcare Companion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Shared SVG Gradients & Filters (always rendered in DOM so url(#...) resolves in every SVG instance) -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+        <defs>
+            <linearGradient id="docCoatGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF"/>
+                <stop offset="55%" stop-color="#F3F7FC"/>
+                <stop offset="100%" stop-color="#DCE6F2"/>
+            </linearGradient>
+            <linearGradient id="docCoatShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E2EBF5"/>
+                <stop offset="100%" stop-color="#C8D6E8"/>
+            </linearGradient>
+            <linearGradient id="docScrubGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#1FD1BD"/>
+                <stop offset="100%" stop-color="#0E9488"/>
+            </linearGradient>
+            <linearGradient id="docSkinGrad" x1="20%" y1="0%" x2="80%" y2="100%">
+                <stop offset="0%" stop-color="#FDE1CE"/>
+                <stop offset="65%" stop-color="#F5C4A6"/>
+                <stop offset="100%" stop-color="#E8AE8B"/>
+            </linearGradient>
+            <linearGradient id="docSkinShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#E0A17E"/>
+                <stop offset="100%" stop-color="#F0BC9C"/>
+            </linearGradient>
+            <linearGradient id="docHairGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#2D3B4F"/>
+                <stop offset="100%" stop-color="#172030"/>
+            </linearGradient>
+            <linearGradient id="docMetalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#E2E8F0"/>
+                <stop offset="50%" stop-color="#94A3B8"/>
+                <stop offset="100%" stop-color="#CBD5E1"/>
+            </linearGradient>
+            <linearGradient id="docTubeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#263348"/>
+                <stop offset="100%" stop-color="#101827"/>
+            </linearGradient>
+            <radialGradient id="docAuraGrad" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#16B8A6" stop-opacity="0.22"/>
+                <stop offset="60%" stop-color="#5B9CF6" stop-opacity="0.10"/>
+                <stop offset="100%" stop-color="#5B9CF6" stop-opacity="0"/>
+            </radialGradient>
+            <filter id="docSoftShadow" x="-15%" y="-15%" width="130%" height="130%">
+                <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#101827" flood-opacity="0.12"/>
+            </filter>
+        </defs>
+    </svg>
 
-					var userHtml = '<div class="d-flex justify-content-end mb-4"><div class="msg_cotainer_send">' + rawText + '<span class="msg_time_send">'+ str_time + '</span></div><div class="img_cont_msg"><img src="https://i.ibb.co/d5b84Xw/Untitled-design.png" class="rounded-circle user_img_msg"></div></div>';
-					
-					$("#text").val("");
-					$("#messageFormeight").append(userHtml);
+    <!-- Reusable Animated Doctor Character Template -->
+    <template id="doctor-svg-template">
+        <div class="doctor-character" data-doctor-state="idle">
+            <div class="doctor-aura" aria-hidden="true"></div>
 
-					$.ajax({
-						data: {
-							msg: rawText,	
-						},
-						type: "POST",
-						url: "/get",
-					}).done(function(data) {
-						var botHtml = '<div class="d-flex justify-content-start mb-4"><div class="img_cont_msg"><img src="https://cdn-icons-png.flaticon.com/512/387/387569.png" class="rounded-circle user_img_msg"></div><div class="msg_cotainer">' + data + '<span class="msg_time">' + str_time + '</span></div></div>';
-						$("#messageFormeight").append($.parseHTML(botHtml));
-					});
-					event.preventDefault();
-				});
-			});
-		</script>
-        
-    </body>
+            <!-- Listening Sound Waves Indicator -->
+            <div class="doc-indicator doc-waves" aria-hidden="true">
+                <span class="wave-arc wave-1"></span>
+                <span class="wave-arc wave-2"></span>
+                <span class="wave-arc wave-3"></span>
+            </div>
+
+            <!-- Thinking Three Dots Bubble Indicator -->
+            <div class="doc-indicator doc-thinking-bubble" aria-hidden="true">
+                <span class="think-dot"></span>
+                <span class="think-dot"></span>
+                <span class="think-dot"></span>
+            </div>
+
+            <!-- Speaking Equalizer Indicator -->
+            <div class="doc-indicator doc-speaking-bars" aria-hidden="true">
+                <span class="speak-bar"></span>
+                <span class="speak-bar"></span>
+                <span class="speak-bar"></span>
+                <span class="speak-bar"></span>
+            </div>
+
+            <svg class="doctor-svg" viewBox="0 0 260 270" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated AI Virtual Doctor">
+                <!-- Ambient floor shadow -->
+                <ellipse class="doc-ground-shadow" cx="130" cy="252" rx="76" ry="10" fill="#101827" fill-opacity="0.10"/>
+
+                <!-- Left Arm (behind coat edge slightly) -->
+                <g class="doc-arm-left">
+                    <path d="M72 158 C52 164, 42 188, 46 218 C48 228, 64 228, 68 216 L76 184 Z" fill="url(#docCoatGrad)" stroke="#CBD8E6" stroke-width="1.5"/>
+                    <!-- Left cuff & hand -->
+                    <path d="M46 214 C44 224, 48 236, 56 238 C63 240, 68 232, 66 222 C65 217, 60 214, 54 214 Z" fill="url(#docSkinGrad)"/>
+                    <path d="M48 214 Q57 218 66 214" stroke="#CBD8E6" stroke-width="2" stroke-linecap="round"/>
+                </g>
+
+                <!-- Torso & Medical Coat -->
+                <g class="doc-body" filter="url(#docSoftShadow)">
+                    <!-- Teal Scrubs V-Neck Undershirt -->
+                    <path d="M96 146 L164 146 L168 238 L92 238 Z" fill="url(#docScrubGrad)"/>
+                    <path d="M110 146 L130 176 L150 146" fill="#0B7A70" fill-opacity="0.45"/>
+
+                    <!-- Coat Main Body -->
+                    <path d="M72 154 C74 144, 92 140, 108 140 L130 198 L152 140 C168 140, 186 144, 188 154 L196 244 C196 248, 192 250, 186 250 L74 250 C68 250, 64 248, 64 244 Z" fill="url(#docCoatGrad)" stroke="#CBD8E6" stroke-width="1.5"/>
+
+                    <!-- Coat Center Seam & Buttons -->
+                    <line x1="130" y1="196" x2="130" y2="250" stroke="#D5E0EC" stroke-width="1.5"/>
+                    <circle cx="130" cy="208" r="2.8" fill="#94A3B8"/>
+                    <circle cx="130" cy="228" r="2.8" fill="#94A3B8"/>
+
+                    <!-- Left & Right Lapels -->
+                    <path d="M108 140 L94 176 L114 182 L130 198 Z" fill="#FFFFFF" stroke="#D5E0EC" stroke-width="1.3" stroke-linejoin="round"/>
+                    <path d="M152 140 L166 176 L146 182 L130 198 Z" fill="#FFFFFF" stroke="#D5E0EC" stroke-width="1.3" stroke-linejoin="round"/>
+
+                    <!-- Chest Pocket + ID Badge + Pen -->
+                    <rect x="147" y="188" width="28" height="24" rx="4" fill="#F8FAFC" stroke="#CBD8E6" stroke-width="1.3"/>
+                    <!-- Pen -->
+                    <rect x="152" y="177" width="4" height="14" rx="1.5" fill="#5B9CF6"/>
+                    <rect x="152" y="177" width="4" height="4" rx="1" fill="#101827"/>
+                    <!-- Badge -->
+                    <rect x="159" y="182" width="14" height="12" rx="2" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1"/>
+                    <path d="M166 185 V191 M163 188 H169" stroke="#16B8A6" stroke-width="1.8" stroke-linecap="round"/>
+
+                    <!-- Lower Pocket -->
+                    <path d="M79 218 H106 V236 C106 240, 103 242, 99 242 H86 C82 242, 79 240, 79 236 Z" fill="#F8FAFC" stroke="#D5E0EC" stroke-width="1.2"/>
+                </g>
+
+                <!-- Stethoscope around the neck -->
+                <g class="doc-stethoscope">
+                    <!-- Main tubing draping -->
+                    <path d="M102 142 C90 162, 92 192, 110 202 C122 208, 138 208, 150 200 C166 190, 168 160, 158 142" stroke="url(#docTubeGrad)" stroke-width="5.2" stroke-linecap="round" fill="none"/>
+                    <path d="M102 142 C90 162, 92 192, 110 202 C122 208, 138 208, 150 200 C166 190, 168 160, 158 142" stroke="#475569" stroke-width="1.2" stroke-linecap="round" fill="none" stroke-opacity="0.5"/>
+                    <!-- Lower drop tube to chestpiece -->
+                    <path d="M106 198 C98 206, 94 214, 94 220" stroke="url(#docTubeGrad)" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    <!-- Silver collar clips -->
+                    <circle cx="101" cy="146" r="3.4" fill="url(#docMetalGrad)"/>
+                    <circle cx="159" cy="146" r="3.4" fill="url(#docMetalGrad)"/>
+                    <!-- Chestpiece (Diaphragm) -->
+                    <circle cx="94" cy="224" r="9.5" fill="url(#docMetalGrad)" stroke="#64748B" stroke-width="1.2"/>
+                    <circle cx="94" cy="224" r="5.5" fill="#16B8A6"/>
+                    <circle cx="92.5" cy="222.5" r="1.8" fill="#FFFFFF" fill-opacity="0.7"/>
+                </g>
+
+                <!-- Right Arm (Waving / Thinking / Gesturing) -->
+                <g class="doc-arm-right">
+                    <!-- Upper arm + forearm -->
+                    <path d="M188 158 C206 164, 215 186, 211 215 C209 225, 194 225, 190 214 L184 184 Z" fill="url(#docCoatGrad)" stroke="#CBD8E6" stroke-width="1.5"/>
+                    <!-- Forearm / Hand group for waving & thinking -->
+                    <g class="doc-hand-right">
+                        <path d="M192 214 C192 225, 196 236, 204 237 C211 238, 216 229, 213 219 C211 213, 204 211, 198 212 Z" fill="url(#docSkinGrad)"/>
+                        <!-- Friendly subtle finger lines -->
+                        <path d="M198 228 Q201 232 204 229" stroke="#D99B79" stroke-width="1.1" stroke-linecap="round"/>
+                        <path d="M192 214 Q202 218 212 214" stroke="#CBD8E6" stroke-width="2" stroke-linecap="round"/>
+                    </g>
+                </g>
+
+                <!-- Neck & Head Group -->
+                <g class="doc-head">
+                    <!-- Neck -->
+                    <path d="M118 122 L142 122 L144 148 C136 154, 124 154, 116 148 Z" fill="url(#docSkinGrad)"/>
+                    <path d="M118 125 C124 134, 136 134, 142 125 L142 132 C135 139, 125 139, 118 132 Z" fill="#D99874" fill-opacity="0.45"/>
+
+                    <!-- Ears -->
+                    <ellipse cx="87" cy="92" rx="7" ry="11" fill="#F2BA98"/>
+                    <path d="M86 88 C84 91, 84 95, 87 96" stroke="#D59571" stroke-width="1.4" stroke-linecap="round"/>
+                    <ellipse cx="173" cy="92" rx="7" ry="11" fill="#F2BA98"/>
+                    <path d="M174 88 C176 91, 176 95, 173 96" stroke="#D59571" stroke-width="1.4" stroke-linecap="round"/>
+
+                    <!-- Back hair contour -->
+                    <path d="M84 82 C82 48, 102 32, 130 32 C158 32, 178 48, 176 82 L172 90 L88 90 Z" fill="url(#docHairGrad)"/>
+
+                    <!-- Face Shape -->
+                    <path d="M90 80 C90 52, 106 42, 130 42 C154 42, 170 52, 170 80 C170 112, 152 132, 130 132 C108 132, 90 112, 90 80 Z" fill="url(#docSkinGrad)"/>
+
+                    <!-- Warm Cheek Highlights -->
+                    <ellipse cx="104" cy="101" rx="8.5" ry="4.5" fill="#F48E82" fill-opacity="0.28"/>
+                    <ellipse cx="156" cy="101" rx="8.5" ry="4.5" fill="#F48E82" fill-opacity="0.28"/>
+
+                    <!-- Hair Top & Swoop -->
+                    <path d="M86 82 C85 52, 102 30, 132 30 C158 30, 174 48, 174 80 C170 67, 162 56, 146 53 C130 50, 114 60, 99 61 C92 62, 88 70, 86 82 Z" fill="url(#docHairGrad)"/>
+                    <path d="M104 42 C118 35, 138 35, 154 44" stroke="#475B78" stroke-width="2.5" stroke-linecap="round" stroke-opacity="0.5"/>
+
+                    <!-- Eyebrows -->
+                    <path class="doc-brow-left" d="M101 76 Q110 71 119 75" stroke="#243142" stroke-width="3" stroke-linecap="round"/>
+                    <path class="doc-brow-right" d="M141 75 Q150 71 159 76" stroke="#243142" stroke-width="3" stroke-linecap="round"/>
+
+                    <!-- Eyes -->
+                    <g class="doc-eyes">
+                        <!-- Left Eye -->
+                        <g class="doc-eye-left">
+                            <ellipse cx="110" cy="89" rx="7.2" ry="8" fill="#FFFFFF"/>
+                            <circle class="doc-pupil-left" cx="110.5" cy="89.5" r="4.6" fill="#182333"/>
+                            <circle cx="112.2" cy="87.5" r="1.7" fill="#FFFFFF"/>
+                            <circle cx="109" cy="91.5" r="0.8" fill="#FFFFFF" fill-opacity="0.7"/>
+                            <!-- Blinking Eyelid -->
+                            <rect class="doc-eyelid doc-eyelid-left" x="102" y="80" width="16" height="18" rx="7" fill="#F4BF9E"/>
+                        </g>
+                        <!-- Right Eye -->
+                        <g class="doc-eye-right">
+                            <ellipse cx="150" cy="89" rx="7.2" ry="8" fill="#FFFFFF"/>
+                            <circle class="doc-pupil-right" cx="149.5" cy="89.5" r="4.6" fill="#182333"/>
+                            <circle cx="151.2" cy="87.5" r="1.7" fill="#FFFFFF"/>
+                            <circle cx="148" cy="91.5" r="0.8" fill="#FFFFFF" fill-opacity="0.7"/>
+                            <!-- Blinking Eyelid -->
+                            <rect class="doc-eyelid doc-eyelid-right" x="142" y="80" width="16" height="18" rx="7" fill="#F4BF9E"/>
+                        </g>
+                    </g>
+
+                    <!-- Friendly Nose -->
+                    <path d="M129 90 C127 96, 127 100, 131 101 C134 101.5, 135 100, 135 99" stroke="#D99874" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+                    <!-- Mouth Expressions (Controlled exclusively by [data-doctor-state]) -->
+                    <g class="doc-mouth-group">
+                        <!-- Idle Smile -->
+                        <path class="doc-mouth doc-mouth-idle" d="M119 111 Q130 120 141 111" stroke="#9B4D46" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+
+                        <!-- Greeting Big Warm Smile -->
+                        <g class="doc-mouth doc-mouth-greeting">
+                            <path d="M117 109 Q130 124 143 109 Z" fill="#9E3B3B"/>
+                            <path d="M120 110 Q130 113 140 110 Q130 115 120 110 Z" fill="#FFFFFF"/>
+                            <path d="M124 116 Q130 113 136 116 Q130 119 124 116 Z" fill="#E87272"/>
+                        </g>
+
+                        <!-- Listening Attentive Smile -->
+                        <path class="doc-mouth doc-mouth-listening" d="M121 112 Q130 117 139 112" stroke="#9B4D46" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+                        <!-- Thinking Thoughtful Mouth -->
+                        <path class="doc-mouth doc-mouth-thinking" d="M122 113 Q131 111 138 113" stroke="#9B4D46" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+                        <!-- Speaking Animated Mouth -->
+                        <g class="doc-mouth doc-mouth-speaking">
+                            <ellipse class="doc-speak-opening" cx="130" cy="113" rx="9" ry="5.5" fill="#8C2F35"/>
+                            <path class="doc-speak-teeth" d="M123 110 Q130 112 137 110 Q130 108 123 110 Z" fill="#FFFFFF"/>
+                            <ellipse class="doc-speak-tongue" cx="130" cy="116" rx="5" ry="2.2" fill="#E4717A"/>
+                        </g>
+                    </g>
+                </g>
+            </svg>
+        </div>
+    </template>
+
+    <!-- Main App Shell -->
+    <div class="app-shell" id="app-shell">
+        <!-- Mobile Sidebar Backdrop -->
+        <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+        <!-- Area 1: Left Navigation Sidebar -->
+        <aside class="sidebar" id="sidebar" aria-label="Chat navigation and health topics">
+            <div class="sidebar-top">
+                <a href="#" class="brand-logo" id="brand-logo" aria-label="MedAssist AI Home">
+                    <div class="brand-mark">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <div class="brand-text">
+                        <span class="brand-name">MedAssist<span class="brand-accent">AI</span></span>
+                        <span class="brand-tag">Healthcare RAG</span>
+                    </div>
+                </a>
+                <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Collapse sidebar" title="Collapse sidebar">
+                    <i class="fa-solid fa-angles-left"></i>
+                </button>
+            </div>
+
+            <div class="sidebar-actions">
+                <button type="button" class="new-chat-btn" id="new-chat-btn">
+                    <i class="fa-solid fa-plus"></i>
+                    <span>New Chat</span>
+                </button>
+            </div>
+
+            <div class="sidebar-search">
+                <div class="search-input-wrap">
+                    <i class="fa-solid fa-magnifying-glass search-icon" aria-hidden="true"></i>
+                    <input type="search" id="search-chats-input" class="search-input" placeholder="Search conversations..." aria-label="Search conversations">
+                </div>
+            </div>
+
+            <div class="sidebar-scroll">
+                <section class="sidebar-section" aria-label="Recent chat history">
+                    <div class="section-header">
+                        <span class="section-title">Recent Chats</span>
+                    </div>
+                    <ul class="history-list" id="chat-history-list">
+                        <!-- Rendered dynamically via script.js -->
+                    </ul>
+                </section>
+
+                <section class="sidebar-section" aria-label="Health topics">
+                    <div class="section-header">
+                        <span class="section-title">Health Topics</span>
+                    </div>
+                    <ul class="topics-list" id="health-topics-list">
+                        <li>
+                            <button type="button" class="topic-item" data-prompt="What are common symptoms of seasonal allergies versus a viral cold?">
+                                <span class="topic-icon teal"><i class="fa-solid fa-stethoscope"></i></span>
+                                <span class="topic-label">Symptoms &amp; Triage</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="topic-item" data-prompt="What should I know about taking prescription medications safely with food or other drugs?">
+                                <span class="topic-icon blue"><i class="fa-solid fa-pills"></i></span>
+                                <span class="topic-label">Medications &amp; Safety</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="topic-item" data-prompt="Can you explain hypertension, its risk factors, and how blood pressure is managed?">
+                                <span class="topic-icon purple"><i class="fa-solid fa-heart"></i></span>
+                                <span class="topic-label">Chronic Conditions</span>
+                            </button>
+                        </li>
+                        <li>
+                            <button type="button" class="topic-item" data-prompt="What daily preventive habits support heart, sleep, and immune health?">
+                                <span class="topic-icon emerald"><i class="fa-solid fa-shield-heart"></i></span>
+                                <span class="topic-label">Preventive Wellness</span>
+                            </button>
+                        </li>
+                    </ul>
+                </section>
+            </div>
+
+            <div class="sidebar-footer">
+                <button type="button" class="sidebar-footer-btn" id="settings-btn">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Settings</span>
+                </button>
+
+                <div class="user-profile-card" id="user-profile-card">
+                    <div class="user-avatar" id="user-avatar-initials" aria-hidden="true">
+                        {{ (current_user.name[:1] | upper) if current_user and current_user.name else 'U' }}
+                    </div>
+                    <div class="user-meta">
+                        <span class="user-name" id="user-display-name">{{ current_user.name if current_user else 'Patient' }}</span>
+                        <span class="user-role" id="user-display-email">{{ current_user.email if current_user else 'Authenticated Session' }}</span>
+                    </div>
+                    <span class="profile-dot" title="Active session"></span>
+                </div>
+
+                <button type="button" class="sidebar-footer-btn logout-btn" id="logout-btn" title="Sign out">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Area 2 & 3: Main Chat Workspace -->
+        <main class="workspace" id="workspace">
+            <!-- Top Header -->
+            <header class="workspace-header">
+                <div class="header-left">
+                    <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu" title="Toggle sidebar">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+
+                    <!-- Compact Animated Doctor Avatar (Always visible in chat interface) -->
+                    <div class="header-doctor-wrap" id="header-doctor-slot" title="AI Virtual Doctor">
+                        <!-- Hydrated with doctor SVG -->
+                    </div>
+
+                    <div class="header-title-group">
+                        <div class="header-title-row">
+                            <h1 class="header-title">Medical AI Assistant</h1>
+                            <span class="online-badge">
+                                <span class="online-pulse" aria-hidden="true"></span>
+                                Online
+                            </span>
+                        </div>
+                        <p class="header-subtitle">Your intelligent healthcare companion</p>
+                    </div>
+                </div>
+
+                <div class="header-right">
+                    <div class="doctor-status-pill" id="doctor-status-pill" data-state="idle" role="status" aria-live="polite">
+                        <span class="status-dot" aria-hidden="true"></span>
+                        <span class="status-text" id="doctor-status-text">Ready to help</span>
+                    </div>
+
+                    <button type="button" class="icon-btn header-action-btn" id="theme-toggle-btn" aria-label="Toggle dark or light theme" title="Switch theme">
+                        <i class="fa-solid fa-moon" id="theme-icon"></i>
+                    </button>
+
+                    <button type="button" class="btn-outline-sm header-new-chat" id="header-new-chat-btn" title="Start new conversation">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span class="btn-label">New Chat</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Scrollable Stage: Welcome Screen OR Chat Conversation Area -->
+            <div class="workspace-body" id="workspace-body">
+                <!-- Welcome Screen -->
+                <section class="welcome-screen" id="welcome-screen" aria-label="Welcome screen">
+                    <div class="welcome-inner">
+                        <div class="hero-doctor-card">
+                            <div class="hero-doctor-stage" id="hero-doctor-slot">
+                                <!-- Hydrated with large animated doctor SVG -->
+                            </div>
+                            <div class="hero-speech-badge" id="hero-speech-badge">
+                                <span class="speech-badge-dot" aria-hidden="true"></span>
+                                <span id="hero-speech-text">Hello! I'm ready whenever you are.</span>
+                            </div>
+                        </div>
+
+                        <div class="welcome-copy">
+                            <span class="welcome-eyebrow">
+                                <i class="fa-solid fa-sparkles"></i>
+                                Virtual Medical Companion
+                            </span>
+                            <h2 class="welcome-title">Hello! I'm your AI Health Assistant.</h2>
+                            <p class="welcome-subtitle">
+                                I'm here to help you understand health-related information. What would you like to know today?
+                            </p>
+                        </div>
+
+                        <div class="suggestion-grid" id="suggestion-grid" aria-label="Suggested topics">
+                            <button type="button" class="suggestion-card" data-prompt="What are common causes and warning signs of persistent headaches?">
+                                <div class="suggestion-icon teal">
+                                    <i class="fa-solid fa-notes-medical"></i>
+                                </div>
+                                <div class="suggestion-content">
+                                    <h3>Understand symptoms</h3>
+                                    <p>Explore possible causes, signs to watch for, and when to seek care.</p>
+                                </div>
+                                <span class="suggestion-arrow" aria-hidden="true">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </button>
+
+                            <button type="button" class="suggestion-card" data-prompt="How do antibiotics work and why is it important to complete the prescribed course?">
+                                <div class="suggestion-icon blue">
+                                    <i class="fa-solid fa-capsules"></i>
+                                </div>
+                                <div class="suggestion-content">
+                                    <h3>Learn about medications</h3>
+                                    <p>Understand how treatments work, common side effects, and precautions.</p>
+                                </div>
+                                <span class="suggestion-arrow" aria-hidden="true">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </button>
+
+                            <button type="button" class="suggestion-card" data-prompt="Can you explain the difference between Type 1 and Type 2 diabetes?">
+                                <div class="suggestion-icon indigo">
+                                    <i class="fa-solid fa-heart-circle-check"></i>
+                                </div>
+                                <div class="suggestion-content">
+                                    <h3>Explore medical conditions</h3>
+                                    <p>Get clear, structured explanations of diagnoses and risk factors.</p>
+                                </div>
+                                <span class="suggestion-arrow" aria-hidden="true">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </button>
+
+                            <button type="button" class="suggestion-card" data-prompt="What daily lifestyle habits best support cardiovascular and immune health?">
+                                <div class="suggestion-icon emerald">
+                                    <i class="fa-solid fa-apple-whole"></i>
+                                </div>
+                                <div class="suggestion-content">
+                                    <h3>General health information</h3>
+                                    <p>Learn about nutrition, sleep, hydration, and everyday wellness.</p>
+                                </div>
+                                <span class="suggestion-arrow" aria-hidden="true">
+                                    <i class="fa-solid fa-arrow-right"></i>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Chat Conversation Area -->
+                <section class="chat-area is-hidden" id="chat-area" aria-label="Conversation messages">
+                    <div class="messages-container" id="messages-container" aria-live="polite">
+                        <!-- Messages rendered dynamically -->
+                    </div>
+                </section>
+
+                <!-- Floating Scroll to Bottom Button -->
+                <button type="button" class="scroll-bottom-btn is-hidden" id="scroll-bottom-btn" aria-label="Scroll to latest message" title="Scroll to bottom">
+                    <i class="fa-solid fa-arrow-down"></i>
+                </button>
+            </div>
+
+            <!-- Message Composer Footer -->
+            <footer class="composer-section">
+                <div class="composer-inner">
+                    <form class="composer-form" id="chat-form" novalidate>
+                        <div class="composer-input-wrap">
+                            <textarea
+                                id="message-input"
+                                name="msg"
+                                class="composer-textarea"
+                                placeholder="Ask anything about your health..."
+                                rows="1"
+                                aria-label="Ask anything about your health"
+                            ></textarea>
+                        </div>
+                        <div class="composer-actions">
+                            <span class="composer-hint" id="composer-hint">Enter to send · Shift + Enter for new line</span>
+                            <button type="submit" id="send-btn" class="send-btn" disabled aria-label="Send message" title="Send message">
+                                <i class="fa-solid fa-paper-plane send-icon" aria-hidden="true"></i>
+                                <span class="send-spinner" aria-hidden="true"></span>
+                            </button>
+                        </div>
+                    </form>
+                    <p class="medical-disclaimer">
+                        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                        AI-generated information is for educational purposes and is not a substitute for professional medical advice.
+                    </p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay is-hidden" id="settings-modal" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="settings-modal-title">Assistant Settings</h2>
+                <button type="button" class="icon-btn" id="close-settings-btn" aria-label="Close settings">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <strong>Appearance Theme</strong>
+                        <span>Switch between bright clinical light mode and deep navy dark mode.</span>
+                    </div>
+                    <button type="button" class="btn-outline-sm" id="modal-theme-btn">Toggle Theme</button>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <strong>Animated Response Speaking</strong>
+                        <span>Reveal answers smoothly while the virtual doctor speaks.</span>
+                    </div>
+                    <label class="toggle-switch">
+                        <input type="checkbox" id="setting-stream-speech" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+                <div class="setting-row">
+                    <div class="setting-info">
+                        <strong>Signed-in Account</strong>
+                        <span id="modal-account-email">{{ current_user.email if current_user else '' }}</span>
+                    </div>
+                    <button type="button" class="btn-danger-sm" id="modal-logout-btn">Logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
 </html>

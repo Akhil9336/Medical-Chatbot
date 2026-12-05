@@ -63,7 +63,9 @@ jobs:
           ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
           ECR_REPOSITORY: ${{ secrets.ECR_REPO }}
           PINECONE_API_KEY: ${{ secrets.PINECONE_API_KEY }}
+          FLASK_SECRET_KEY: ${{ secrets.FLASK_SECRET_KEY }}
         run: |
+          mkdir -p "$HOME/medical-chatbot-instance"
           docker stop medical-chatbot || true
           docker rm medical-chatbot || true
 
@@ -72,6 +74,9 @@ jobs:
             --restart unless-stopped \
             --add-host=host.docker.internal:host-gateway \
             -p 8080:8080 \
+            -v "$HOME/medical-chatbot-instance:/app/instance" \
             -e PINECONE_API_KEY="$PINECONE_API_KEY" \
+            -e FLASK_SECRET_KEY="$FLASK_SECRET_KEY" \
             -e OLLAMA_BASE_URL="http://host.docker.internal:11434" \
+            -e DATABASE_PATH="/app/instance/medical_chatbot.db" \
             $ECR_REGISTRY/$ECR_REPOSITORY:latest
