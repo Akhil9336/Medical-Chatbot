@@ -50,7 +50,7 @@ pip install -r requirements.txt
 	
 ## 3. Create ECR repo to store/save docker image
 
-    - Save the URI: 542468167896.dkr.ecr.eu-north-1.amazonaws.com/medical-chatbot
+    - Save the URI: 542468167896.dkr.ecr.us-east-1.amazonaws.com/medical-chatbot
 
 	
 ## 4. Create EC2 machine (Ubuntu) 
