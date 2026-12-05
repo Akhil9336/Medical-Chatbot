@@ -8,7 +8,7 @@ python-dotenv==1.2.4
 
 # LangChain
 langchain==1.5.2
-langchain-community==1.5.2
+langchain-community==0.4.2
 langchain-classic
 langchain-text-splitters==1.2.0
 langchain-pinecone==0.2.13
